@@ -1,14 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <!-- <meta http-equiv="X-UA-Compatible" content="IE=edge"> -->
-    <meta http-equiv="Permissions-Policy" content="interest-cohort=()">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Virtual-keyboard</title>
+    <meta name="theme-color" content="#161b22">
+    <title>Виртуальная клавиатура</title>
     <link rel="stylesheet" href="./style.css">
+    <script src="./script.js" defer></script>
 </head>
 <body>
-  <script src="./script.js"></script>  
+    <main class="app">
+        <h1 class="app-title">Виртуальная клавиатура</h1>
+        <label class="editor-label" for="text-editor">Поле для ввода текста</label>
+        <textarea
+            id="text-editor"
+            class="text-area"
+            placeholder="Наберите текст с помощью клавиатуры"
+            spellcheck="false"
+        ></textarea>
+        <section class="keyboard" aria-label="Виртуальная клавиатура"></section>
+        <p class="title">
+            Набирайте текст мышью или физической клавиатурой. Раскладка:
+            <span class="language-status" aria-live="polite"></span>
+        </p>
+        <p class="hint">Переключение раскладки: EN ↔ RU или сочетание Ctrl + Alt</p>
+    </main>
 </body>
 </html>

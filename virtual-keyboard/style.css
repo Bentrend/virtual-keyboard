@@ -1,159 +1,378 @@
-.body {
-    background-color: #7a766c;
+:root {
+    color-scheme: dark;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+    background: #10151b;
+    color: #e6edf3;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
 }
-.text-area {
-    overflow-wrap: break-all;
-    display: block;
-    position: relative;
-    top: 10px;
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    padding: clamp(8px, 2vh, 24px) clamp(8px, 2vw, 24px);
+    background:
+        radial-gradient(ellipse at 50% 0, rgba(42, 69, 92, 0.4), transparent 60%),
+        #10151b;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 1120px);
+    height: 100%;
+    min-height: 0;
     margin: 0 auto;
-    padding: 5px;
-    width: 620px;
-    height: 100px;
-    box-shadow: -3px -3px 5px rgb(63, 63, 63) , 3px 3px 5px black;
-    border: solid black;
-    border-radius: 15px;
 }
-.title {
-    font-size: 20px;
-    margin: 50px auto 0;
-    width: 600px;
+
+.app-title {
+    flex: 0 0 auto;
+    margin: 0 0 clamp(6px, 1.5vh, 16px);
+    color: #f0f6fc;
+    font-size: clamp(1rem, 3vw, 2rem);
+    font-weight: 650;
     text-align: center;
 }
-.keyboard {
-    font-family: "Trebuchet MS", "Helvetica", sans-serif;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    column-gap: 5px;
-    row-gap: 7px;
-    width: 730px;
-    position: relative;
-    top: 30px;
-    margin: 0 auto;
-    padding: 10px;
-    border: solid gray 4px;
-    border-radius: 15px;
-    box-shadow: -3px -3px 5px rgb(63, 63, 63) , 3px 3px 5px black;
-    background-color: rgb(32, 31, 31);
+
+.editor-label {
+    flex: 0 0 auto;
+    display: block;
+    margin: 0 0 6px;
+    color: #9da7b3;
+    font-size: clamp(0.65rem, 1.5vh, 0.9rem);
 }
 
-.button,
-.dell-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
+.text-area {
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-height: clamp(28px, 10vh, 120px);
+    resize: none;
+    padding: clamp(6px, 1.5vh, 14px) clamp(8px, 1.5vw, 16px);
+    border: 1px solid #394451;
+    border-radius: clamp(7px, 1vw, 12px);
+    outline: none;
+    background: #0d1117;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    color: #e6edf3;
+    font: 1rem/1.55 "Segoe UI", sans-serif;
+    user-select: text;
 }
 
-.lang-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
-    background-image: url(./icon/icon-globe.png);
-    background-repeat: no-repeat;
-    background-position: center;
+.text-area::placeholder {
+    color: #768390;
 }
 
-.function-button,
-.caps-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 90px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
-}
-
-.space-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 330px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
-}
-.ctrl-left-button,
-.ctrl-right-button,
-.ctrl-alt-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 50px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
-}
-
-.tab-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 52px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.925);
-}
-.space-button:hover{
-    cursor: pointer;
-    transform: scale(1.01);
-}
-.ctrl-left-button:hover,
-.ctrl-right-button:hover,
-.lang-button:hover,
-.caps-button:hover,
-.dell-button:hover,
-.win-button:hover,
-.tab-button:hover,
-.ctrl-alt-button:hover,
-.button:hover,
-.function-button:hover {
-    cursor: pointer;
-    transform: scale(1.1);
-}
-.space-button:hover {
-    cursor: pointer;
-}
-.caps-active-button {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 90px;
-    height: 40px;
-    border-radius: 10px;
-    background-color: rgba(253, 114, 0, 0.541);
-    transform: scale(1.1);
-}
-.ctrl-left-button:active,
-.ctrl-right-button:active,
-.tab-button:active,
-.lang-button:active,
-.dell-button:active,
-.space-button:active,
-.ctrl-alt-button:active,
-.button:active,
-.function-button:active {
-    background-color: rgba(253, 114, 0, 0.541);
-    transform: scale(1);
-}
-
-.active {
-    background-color: rgba(253, 114, 0, 0.541);
-    transform: scale(0.95);
-}
 .text-area:focus {
-    outline-style: none;
+    border-color: #f0883e;
+    box-shadow: 0 0 0 3px rgba(240, 136, 62, 0.16);
 }
-* {
-    user-select: none;
+
+.keyboard {
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 auto;
+    gap: clamp(2px, 0.7vh, 8px);
+    width: 100%;
+    max-width: 1120px;
+    margin: clamp(6px, 1.5vh, 16px) auto 0;
+    padding: clamp(5px, 1.5vh, 16px);
+    border: 1px solid #394451;
+    border-radius: 18px;
+    background: linear-gradient(145deg, #242c37, #171d25 75%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.06),
+        0 18px 34px rgba(0, 0, 0, 0.38);
+    overflow: hidden;
+}
+
+.keyboard-row {
+    display: flex;
+    flex: 0 0 auto;
+    gap: clamp(1px, 0.4vw, 6px);
+    width: 100%;
+}
+
+.keyboard-row:nth-child(2) {
+    margin-left: 0.8%;
+    width: 99.2%;
+}
+
+.keyboard-row:nth-child(3) {
+    margin-left: 1.6%;
+    width: 98.4%;
+}
+
+.keyboard-row:nth-child(4) {
+    margin-left: 1%;
+    width: 99%;
+}
+
+.key,
+.language-button {
+    position: relative;
+    display: flex;
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: clamp(22px, min(5vw, 6vh), 64px);
+    align-items: center;
+    justify-content: center;
+    padding: clamp(2px, 0.5vh, 5px) 2px;
+    border: 1px solid #566272;
+    border-bottom: 3px solid #151b23;
+    border-radius: clamp(6px, 0.8vw, 10px);
+    background: linear-gradient(160deg, #3c4653, #29323e 72%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.11),
+        0 3px 0 #111820,
+        0 5px 7px rgba(0, 0, 0, 0.22);
+    color: #eef2f6;
+    font: 500 clamp(0.4rem, 1.3vw, 1rem)/1.1 "Segoe UI", sans-serif;
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: background-color 100ms ease, transform 100ms ease, box-shadow 100ms ease;
+}
+
+.key:hover,
+.language-button:hover {
+    background: linear-gradient(160deg, #4a5665, #323d4a 72%);
+}
+
+.key:active,
+.key.is-active,
+.language-button:active {
+    transform: translateY(2px);
+    border-bottom-width: 1px;
+    background: linear-gradient(160deg, #754523, #573219 72%);
+    box-shadow:
+        inset 0 1px 2px rgba(0, 0, 0, 0.3),
+        0 1px 0 #111820;
+}
+
+.key.is-locked {
+    border-color: #e69b63;
+    background: linear-gradient(160deg, #754523, #573219 72%);
+    color: #fff2e8;
+}
+
+.key:focus-visible,
+.language-button:focus-visible {
+    outline: 2px solid #ffad70;
+    outline-offset: 2px;
+}
+
+.key--ctrl,
+.key--alt,
+.key--shift,
+.key--caps,
+.key--tab,
+.key--backspace,
+.key--enter {
+    background: linear-gradient(160deg, #46515f, #323c48 72%);
+}
+
+.key--character {
+    align-items: flex-end;
+    justify-content: flex-end;
+}
+
+.key-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.key--character .key-label {
+    margin: 0 3px 2px 0;
+    font-size: clamp(0.9rem, 1.6vw, 1.15rem);
+    font-weight: 650;
+}
+
+.key-secondary,
+.key-shift-legend {
+    position: absolute;
+    top: clamp(2px, 0.5vh, 5px);
+    left: clamp(2px, 0.5vw, 6px);
+    color: #c0cad5;
+    font-size: clamp(0.56rem, 0.9vw, 0.72rem);
+    line-height: 1;
+    pointer-events: none;
+}
+
+.key--character .key-secondary {
+    color: #c0cad5;
+}
+
+.key.is-active .key-secondary,
+.key.is-locked .key-secondary {
+    color: #ffd2ad;
+}
+
+.key--space .key-label {
+    color: #aab4bf;
+    font-size: 0.74rem;
+    letter-spacing: 0.08em;
+}
+
+.language-button {
+    flex: 2 1 0;
+    max-width: 90px;
+    font-size: clamp(0.38rem, 0.8vw, 0.7rem);
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.title {
+    flex: 0 0 auto;
+    margin: clamp(6px, 1.5vh, 16px) 0 0;
+    color: #c9d1d9;
+    font-size: clamp(0.6rem, 1.5vw, 1rem);
+    line-height: 1.25;
+    text-align: center;
+}
+
+.language-status {
+    color: #ffad70;
+    font-weight: 700;
+}
+
+.hint {
+    flex: 0 0 auto;
+    margin: 4px 0 0;
+    color: #8b949e;
+    font-size: clamp(0.55rem, 1.1vw, 0.85rem);
+    text-align: center;
+}
+
+@media (max-width: 820px) {
+    body {
+        padding: 8px;
+    }
+
+    .app-title {
+        margin-bottom: 6px;
+    }
+
+    .keyboard {
+        gap: clamp(2px, 0.6vh, 5px);
+        margin-top: clamp(5px, 1vh, 10px);
+        padding: clamp(4px, 1vh, 8px);
+        border-radius: 10px;
+    }
+
+    .keyboard-row {
+        min-width: 0;
+        gap: clamp(1px, 0.5vw, 4px);
+    }
+
+    .key,
+    .language-button {
+        min-height: clamp(22px, 7vh, 44px);
+        padding: 2px 1px;
+        border-radius: 5px;
+        font-size: clamp(0.52rem, 2vw, 0.78rem);
+    }
+
+    .key--character .key-label {
+        margin: 0 2px 1px 0;
+        font-size: clamp(0.8rem, 3.8vw, 1.15rem);
+    }
+
+    .key-secondary,
+    .key-shift-legend {
+        top: 2px;
+        left: 3px;
+        font-size: clamp(0.45rem, 1.8vw, 0.7rem);
+    }
+
+    .language-button {
+        flex: 2 1 0;
+        font-size: clamp(0.32rem, 1.35vw, 0.65rem);
+    }
+
+    .key--backspace .key-label,
+    .key--caps .key-label {
+        font-size: 0;
+    }
+
+    .key--backspace .key-label::before {
+        content: "Bksp";
+        font-size: clamp(0.5rem, 2vw, 0.68rem);
+        font-weight: 650;
+    }
+
+    .key--caps .key-label::before {
+        content: "Caps";
+        font-size: clamp(0.55rem, 2vw, 0.72rem);
+        font-weight: 650;
+    }
+}
+
+@media (max-height: 520px) {
+    body {
+        padding: 4px 8px;
+    }
+
+    .app-title,
+    .editor-label,
+    .title,
+    .hint {
+        display: none;
+    }
+
+    .text-area {
+        flex: 1 1 0;
+        min-height: 24px;
+        margin-bottom: 4px;
+    }
+
+    .keyboard {
+        gap: 2px;
+        margin-top: 0;
+        padding: 4px;
+        border-radius: 8px;
+    }
+
+    .keyboard-row {
+        gap: 2px;
+    }
+
+    .key,
+    .language-button {
+        min-height: clamp(18px, 6vh, 28px);
+        border-radius: 4px;
+    }
+
+    .key--character .key-label {
+        font-size: clamp(0.68rem, 2.5vh, 0.95rem);
+    }
+}
+
+@media (max-height: 300px) {
+    .text-area {
+        min-height: 16px;
+    }
+
+    .key,
+    .language-button {
+        min-height: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }

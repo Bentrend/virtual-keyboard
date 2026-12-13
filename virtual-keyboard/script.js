@@ -1,375 +1,372 @@
-let upperChar = false;
-const arrKeyLang = [];
-class BasicKey {
-  constructor(usChar, ruChar, className, keyCode) {
-    this.usChar = usChar;
-    this.ruChar = ruChar;
-    this.className = className;
-    this.keyCode = keyCode;
-  }
-  onClick(textArea, upperChar) {
-    let position = textArea.selectionStart;
-    let currentChar = localStorage['keyboardLang'] ===
-    'eng' ? this.usChar : this.ruChar;
-    currentChar = upperChar ? currentChar.toUpperCase() :
-    currentChar.toLowerCase();
-    textArea.value =
-    textArea.value.slice(0, textArea.selectionStart) +
-    currentChar + textArea.value.slice(textArea.selectionEnd);
-    position++;
-    textArea.selectionEnd = position;
-    textArea.selectionStart = position;
-    textArea.focus();
-  }
+const layouts = {
+  eng: 'Английская',
+  ru: 'Русская',
 };
-const capsFunction = function() {
-  const capsButton = document.querySelector('.caps-button');
-  const arrButton = document.querySelectorAll('.button');
 
-  if (upperChar == false) {
-    for (let i = 0; i < arrButton.length; i++) {
-      arrButton[i].innerHTML = arrButton[i].innerHTML.toUpperCase();
-    };
-    upperChar = true;
-    capsButton.classList.add('caps-active-button');
-  } else {
-    for (let i = 0; i < arrButton.length; i++) {
-      arrButton[i].innerHTML = arrButton[i].innerHTML.toLowerCase();
-    };
-    capsButton.classList.remove('caps-active-button');
-    upperChar = false;
-  }
-};
-class CapsKey extends BasicKey {
-  onClick = capsFunction;
-};
-const backSpaceFunction = function(textArea) {
-  const position = textArea.selectionStart;
-  if (textArea.value.length == 0) {
-    return;
-  };
-  if (textArea.selectionStart == textArea.selectionEnd &&
-    textArea.selectionStart != 0) {
-    textArea.value =
-    textArea.value.slice(0, textArea.selectionStart-1) +
-    textArea.value.slice(textArea.selectionStart);
-    textArea.selectionEnd = position-1;
-    textArea.focus();
-    return;
-  } else {
-    textArea.value =
-    textArea.value.slice(0, textArea.selectionStart) +
-    textArea.value.slice(textArea.selectionEnd);
-    textArea.selectionEnd = position;
-    textArea.focus();
-    return;
-  }
-};
-class BackspaceKey extends BasicKey {
-  onClick = backSpaceFunction;
+const keyRows = [
+  [
+    { code: 'Backquote', en: '`', ru: 'ё', enShift: '~', ruShift: 'Ё' },
+    { code: 'Digit1', en: '1', ru: '1', enShift: '!', ruShift: '!' },
+    { code: 'Digit2', en: '2', ru: '2', enShift: '@', ruShift: '"' },
+    { code: 'Digit3', en: '3', ru: '3', enShift: '#', ruShift: '№' },
+    { code: 'Digit4', en: '4', ru: '4', enShift: '$', ruShift: ';' },
+    { code: 'Digit5', en: '5', ru: '5', enShift: '%', ruShift: '%' },
+    { code: 'Digit6', en: '6', ru: '6', enShift: '^', ruShift: ':' },
+    { code: 'Digit7', en: '7', ru: '7', enShift: '&', ruShift: '?' },
+    { code: 'Digit8', en: '8', ru: '8', enShift: '*', ruShift: '*' },
+    { code: 'Digit9', en: '9', ru: '9', enShift: '(', ruShift: '(' },
+    { code: 'Digit0', en: '0', ru: '0', enShift: ')', ruShift: ')' },
+    { code: 'Minus', en: '-', ru: '-', enShift: '_', ruShift: '_' },
+    { code: 'Equal', en: '=', ru: '=', enShift: '+', ruShift: '+' },
+    { code: 'Backspace', label: 'Backspace', action: 'backspace', weight: 2 },
+  ],
+  [
+    { code: 'Tab', label: 'Tab', action: 'tab', weight: 1.5 },
+    { code: 'KeyQ', en: 'q', ru: 'й' },
+    { code: 'KeyW', en: 'w', ru: 'ц' },
+    { code: 'KeyE', en: 'e', ru: 'у' },
+    { code: 'KeyR', en: 'r', ru: 'к' },
+    { code: 'KeyT', en: 't', ru: 'е' },
+    { code: 'KeyY', en: 'y', ru: 'н' },
+    { code: 'KeyU', en: 'u', ru: 'г' },
+    { code: 'KeyI', en: 'i', ru: 'ш' },
+    { code: 'KeyO', en: 'o', ru: 'щ' },
+    { code: 'KeyP', en: 'p', ru: 'з' },
+    { code: 'BracketLeft', en: '[', ru: 'х', enShift: '{', ruShift: 'Х' },
+    { code: 'BracketRight', en: ']', ru: 'ъ', enShift: '}', ruShift: 'Ъ' },
+    { code: 'Backslash', en: '\\', ru: '\\', enShift: '|', ruShift: '/' },
+    { code: 'Delete', label: 'Del', action: 'delete', weight: 1.5 },
+  ],
+  [
+    { code: 'CapsLock', label: 'Caps Lock', action: 'caps', weight: 2 },
+    { code: 'KeyA', en: 'a', ru: 'ф' },
+    { code: 'KeyS', en: 's', ru: 'ы' },
+    { code: 'KeyD', en: 'd', ru: 'в' },
+    { code: 'KeyF', en: 'f', ru: 'а' },
+    { code: 'KeyG', en: 'g', ru: 'п' },
+    { code: 'KeyH', en: 'h', ru: 'р' },
+    { code: 'KeyJ', en: 'j', ru: 'о' },
+    { code: 'KeyK', en: 'k', ru: 'л' },
+    { code: 'KeyL', en: 'l', ru: 'д' },
+    { code: 'Semicolon', en: ';', ru: 'ж', enShift: ':', ruShift: 'Ж' },
+    { code: 'Quote', en: '\'', ru: 'э', enShift: '"', ruShift: 'Э' },
+    { code: 'Enter', label: 'Enter', action: 'enter', weight: 2 },
+  ],
+  [
+    { code: 'ShiftLeft', label: 'Shift', action: 'shift', weight: 2 },
+    { code: 'KeyZ', en: 'z', ru: 'я' },
+    { code: 'KeyX', en: 'x', ru: 'ч' },
+    { code: 'KeyC', en: 'c', ru: 'с' },
+    { code: 'KeyV', en: 'v', ru: 'м' },
+    { code: 'KeyB', en: 'b', ru: 'и' },
+    { code: 'KeyN', en: 'n', ru: 'т' },
+    { code: 'KeyM', en: 'm', ru: 'ь' },
+    { code: 'Comma', en: ',', ru: 'б', enShift: '<', ruShift: 'Б' },
+    { code: 'Period', en: '.', ru: 'ю', enShift: '>', ruShift: 'Ю' },
+    { code: 'Slash', en: '/', ru: '.', enShift: '?', ruShift: ',' },
+    { code: 'ArrowUp', label: '↑', action: 'up', weight: 1 },
+    { code: 'ShiftRight', label: 'Shift', action: 'shift', weight: 2 },
+  ],
+  [
+    { code: 'ControlLeft', label: 'Ctrl', action: 'ctrl', weight: 1.3 },
+    { code: 'MetaLeft', label: 'Win', action: 'noop', weight: 1.1 },
+    { code: 'AltLeft', label: 'Alt', action: 'alt', weight: 1.1 },
+    { code: 'Space', label: 'Space', action: 'space', weight: 6 },
+    { code: 'AltRight', label: 'Alt', action: 'alt', weight: 1.1 },
+    { code: 'ArrowLeft', label: '←', action: 'left', weight: 1 },
+    { code: 'ArrowDown', label: '↓', action: 'down', weight: 1 },
+    { code: 'ArrowRight', label: '→', action: 'right', weight: 1 },
+    { code: 'ControlRight', label: 'Ctrl', action: 'ctrl', weight: 1.3 },
+  ],
+];
+
+const textArea = document.querySelector('.text-area');
+const keyboard = document.querySelector('.keyboard');
+const languageStatus = document.querySelector('.language-status');
+const keyElements = new Map();
+const pressedCodes = new Set();
+let language = localStorage.getItem('keyboardLang') === 'ru' ? 'ru' : 'eng';
+let capsOn = false;
+let stickyShift = false;
+let ctrlOn = false;
+let altOn = false;
+let layoutShortcutUsed = false;
+
+function isShiftActive() {
+  return stickyShift || pressedCodes.has('ShiftLeft') || pressedCodes.has('ShiftRight');
 }
-class DelKey extends BasicKey {
-  onClick = function(textArea) {
-    const position = textArea.selectionStart;
-    if (textArea.value.length == 0) {
-      return;
-    };
-    if (textArea.selectionStart == textArea.selectionEnd) {
-      const position = textArea.selectionStart;
-      textArea.value = textArea.value.slice(0, textArea.selectionEnd) +
-      textArea.value.slice(textArea.selectionEnd+1);
-      textArea.selectionStart = textArea.selectionEnd = position;
-      textArea.focus();
-      return;
+
+function keyValue(key) {
+  const shift = isShiftActive();
+  if (key.en === undefined) {
+    return key.label;
+  }
+  const value = language === 'ru' ? key.ru : key.en;
+  const shiftedValue = language === 'ru' ? key.ruShift : key.enShift;
+  if (shift && shiftedValue !== undefined) {
+    return shiftedValue;
+  }
+  if (/^[a-zа-яё]$/i.test(value)) {
+    return (capsOn !== shift) ? value.toLocaleUpperCase(language === 'ru' ? 'ru' : 'en') :
+      value.toLocaleLowerCase(language === 'ru' ? 'ru' : 'en');
+  }
+  return value;
+}
+
+function updateKeyLegend(button, key) {
+  const value = keyValue(key);
+  const isLetter = key.en !== undefined && /^[a-zа-яё]$/i.test(key.en);
+  const shiftedValue = language === 'ru' ? key.ruShift : key.enShift;
+  button.replaceChildren();
+
+  if (key.en !== undefined && isLetter) {
+    const secondary = document.createElement('span');
+    secondary.className = 'key-secondary';
+    secondary.textContent = language === 'ru' ? key.en : key.ru;
+    button.append(secondary);
+  } else if (shiftedValue !== undefined) {
+    const shiftLegend = document.createElement('span');
+    shiftLegend.className = 'key-shift-legend';
+    shiftLegend.textContent = shiftedValue;
+    button.append(shiftLegend);
+  }
+
+  const label = document.createElement('span');
+  label.className = 'key-label';
+  label.textContent = value;
+  button.append(label);
+}
+
+function refreshKeys() {
+  keyRows.forEach((row) => row.forEach((key) => {
+    const button = keyElements.get(key.code);
+    if (!button) return;
+    updateKeyLegend(button, key);
+    button.classList.toggle('is-active', pressedCodes.has(key.code));
+    button.classList.toggle('is-locked',
+      (key.action === 'caps' && capsOn) ||
+      (key.action === 'shift' && stickyShift) ||
+      (key.action === 'ctrl' && ctrlOn) ||
+      (key.action === 'alt' && altOn));
+    button.setAttribute('aria-pressed', String(
+      (key.action === 'caps' && capsOn) ||
+      (key.action === 'shift' && stickyShift) ||
+      (key.action === 'ctrl' && ctrlOn) ||
+      (key.action === 'alt' && altOn)
+    ));
+  }));
+  languageStatus.textContent = layouts[language];
+  keyboard.setAttribute('aria-label', `Виртуальная клавиатура: ${layouts[language]} раскладка`);
+}
+
+function setLanguage(nextLanguage) {
+  language = nextLanguage;
+  localStorage.setItem('keyboardLang', language);
+  refreshKeys();
+}
+
+function toggleLanguage() {
+  setLanguage(language === 'eng' ? 'ru' : 'eng');
+}
+
+function replaceSelection(value) {
+  const start = textArea.selectionStart;
+  const end = textArea.selectionEnd;
+  textArea.setRangeText(value, start, end, 'end');
+  textArea.focus();
+}
+
+function eraseSelection(backward) {
+  let start = textArea.selectionStart;
+  let end = textArea.selectionEnd;
+  if (start === end) {
+    if (backward && start > 0) start -= 1;
+    if (!backward && end < textArea.value.length) end += 1;
+  }
+  textArea.setRangeText('', start, end, 'start');
+  textArea.focus();
+}
+
+function moveCaret(direction) {
+  const start = textArea.selectionStart;
+  const end = textArea.selectionEnd;
+  const shift = isShiftActive();
+  let position = start;
+
+  if (direction === 'left') {
+    position = !shift && start !== end ? start : Math.max(0, start - 1);
+  } else if (direction === 'right') {
+    position = !shift && start !== end ? end : Math.min(textArea.value.length, end + 1);
+  } else {
+    const lineStart = textArea.value.lastIndexOf('\n', Math.max(0, start - 1)) + 1;
+    const column = start - lineStart;
+    const lineEnd = textArea.value.indexOf('\n', start);
+    const currentEnd = lineEnd === -1 ? textArea.value.length : lineEnd;
+    if (direction === 'up') {
+      if (lineStart === 0) position = start;
+      else {
+        const previousEnd = lineStart - 1;
+        const previousStart = textArea.value.lastIndexOf('\n', Math.max(0, previousEnd - 1)) + 1;
+        position = Math.min(previousStart + column, previousEnd);
+      }
     } else {
-      textArea.value = textArea.value.slice(0, textArea.selectionStart) +
-      textArea.value.slice(textArea.selectionEnd);
-      textArea.selectionEnd = position;
+      if (currentEnd === textArea.value.length) position = start;
+      else {
+        const nextStart = currentEnd + 1;
+        const nextEndIndex = textArea.value.indexOf('\n', nextStart);
+        const nextEnd = nextEndIndex === -1 ? textArea.value.length : nextEndIndex;
+        position = Math.min(nextStart + column, nextEnd);
+      }
+    }
+  }
+  textArea.setSelectionRange(shift ? start : position, position);
+  textArea.focus();
+}
+
+async function useClipboard(action) {
+  try {
+    if (action === 'copy') {
+      await navigator.clipboard.writeText(textArea.value.slice(
+        textArea.selectionStart, textArea.selectionEnd
+      ));
+    } else if (action === 'cut') {
+      await navigator.clipboard.writeText(textArea.value.slice(
+        textArea.selectionStart, textArea.selectionEnd
+      ));
+      eraseSelection(false);
+    } else {
+      replaceSelection(await navigator.clipboard.readText());
+    }
+  } catch (error) {
+    languageStatus.textContent = `Буфер обмена недоступен: ${error.message}`;
+  }
+}
+
+function runControlShortcut(key) {
+  const shortcut = key.en.toLowerCase();
+  if (shortcut === 'a') {
+    textArea.select();
+  } else if (shortcut === 'c' || shortcut === 'x' || shortcut === 'v') {
+    void useClipboard(shortcut === 'c' ? 'copy' : shortcut === 'x' ? 'cut' : 'paste');
+  }
+  ctrlOn = false;
+  altOn = false;
+  textArea.focus();
+  refreshKeys();
+}
+
+function handleKeyAction(key) {
+  const action = key.action;
+  if (action === 'caps') {
+    capsOn = !capsOn;
+  } else if (action === 'shift') {
+    stickyShift = !stickyShift;
+  } else if (action === 'ctrl') {
+    ctrlOn = !ctrlOn;
+    if (ctrlOn && altOn) {
+      toggleLanguage();
+      altOn = false;
+      ctrlOn = false;
+    }
+  } else if (action === 'alt') {
+    altOn = !altOn;
+    if (altOn && ctrlOn) {
+      toggleLanguage();
+      altOn = false;
+      ctrlOn = false;
+    }
+  } else if (action === 'backspace') {
+    eraseSelection(true);
+  } else if (action === 'tab') {
+    replaceSelection('    ');
+  } else if (action === 'enter') {
+    replaceSelection('\n');
+  } else if (action === 'space') {
+    replaceSelection(' ');
+  } else if (['left', 'right', 'up', 'down'].includes(action)) {
+    moveCaret(action);
+  } else if (action === 'lang') {
+    toggleLanguage();
+  } else if (action === 'delete') {
+    eraseSelection(false);
+  } else if (action === 'noop') {
+    return;
+  } else if (ctrlOn && key.en) {
+    runControlShortcut(key);
+    return;
+  } else if (key.en !== undefined) {
+    replaceSelection(keyValue(key));
+    if (stickyShift) stickyShift = false;
+    ctrlOn = false;
+    altOn = false;
+  }
+  refreshKeys();
+}
+
+keyRows.forEach((row) => {
+  const rowElement = document.createElement('div');
+  rowElement.className = 'keyboard-row';
+  row.forEach((key) => {
+    const button = document.createElement('button');
+    const action = key.action || 'character';
+    button.type = 'button';
+    button.className = `key key--${action}`;
+    button.style.flexGrow = String(key.weight || 1);
+    button.dataset.code = key.code;
+    updateKeyLegend(button, key);
+    button.setAttribute('aria-label', key.label || `${key.en}, ${key.ru}`);
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('pointerdown', (event) => event.preventDefault());
+    button.addEventListener('click', () => {
+      handleKeyAction(key);
       textArea.focus();
-      return;
-    }
-  };
-}
-class ControlAltKey extends BasicKey {
-  onClick = function() {
-    textArea.focus();
-    return;
-  };
-}
-class EnterKey extends BasicKey {
-  onClick = function(textArea) {
-    let position = textArea.selectionStart;
-    textArea.value =
-    textArea.value.slice(0, textArea.selectionStart) + '\n' +
-    textArea.value.slice(textArea.selectionEnd);
-    position++;
-    textArea.selectionEnd = position;
-    textArea.focus();
-  };
-}
-const tabFunction = function(textArea) {
-  let position = textArea.selectionStart;
-  textArea.value =
-    textArea.value.slice(0, textArea.selectionStart) + '    ' +
-    textArea.value.slice(textArea.selectionEnd);
-  position+=4;
-  textArea.selectionEnd = position;
-  textArea.selectionStart = position;
+    });
+    rowElement.append(button);
+    keyElements.set(key.code, button);
+  });
+  keyboard.append(rowElement);
+});
+
+const languageButton = document.createElement('button');
+languageButton.type = 'button';
+languageButton.className = 'language-button';
+languageButton.textContent = 'EN ↔ RU';
+languageButton.style.flexGrow = '2';
+languageButton.setAttribute('aria-label', 'Переключить раскладку EN/RU');
+languageButton.title = 'Переключить раскладку EN/RU';
+languageButton.addEventListener('pointerdown', (event) => event.preventDefault());
+languageButton.addEventListener('click', () => {
+  toggleLanguage();
   textArea.focus();
-};
-class TabKey extends BasicKey {
-  onClick = tabFunction;
-}
-const langFunction = function() {
-  const buttons =
-  document.querySelectorAll('[class$="button"], [class$="active"]');
-  if (localStorage.getItem('keyboardLang') === 'eng') {
-    for (let i = 0; i <keys.length; i++) {
-      if (keys[i].className === 'button') {
-        if (upperChar) {
-          buttons[i].innerHTML = (`${keys[i].ruChar.toUpperCase()}`);
-        } else {
-          buttons[i].innerHTML = (`${keys[i].ruChar}`);
-        }
-      }
-    }
-    localStorage.setItem('keyboardLang', 'ru');
-    return;
-  }
-  if (localStorage.getItem('keyboardLang') === 'ru') {
-    for (let i = 0; i <keys.length; i++) {
-      if (keys[i].className === 'button') {
-        if (upperChar) {
-          buttons[i].innerHTML = (`${keys[i].usChar.toUpperCase()}`);
-        } else {
-          buttons[i].innerHTML = (`${keys[i].usChar}`);
-        }
-      }
-    }
-    localStorage.setItem('keyboardLang', 'eng');
-    return;
-  }
-};
-class LangKey extends BasicKey {
-  onClick = langFunction;
-}
-const keys =
-[new BasicKey('`', 'ё', 'button'), new BasicKey('1', '1', 'button'),
-  new BasicKey('2', '2', 'button'),
-  new BasicKey('3', '3', 'button'),
-  new BasicKey('4', '4', 'button'),
-  new BasicKey('5', '5', 'button'),
-  new BasicKey('6', '6', 'button'),
-  new BasicKey('7', '7', 'button'),
-  new BasicKey('8', '8', 'button'),
-  new BasicKey('9', '9', 'button'),
-  new BasicKey('0', '0', 'button'),
-  new BasicKey('-', '-', 'button'),
-  new BasicKey('=', '=', 'button'),
-  new BackspaceKey('Back', 'Back', 'function-button'),
-  new TabKey('Tab', 'Tab', 'tab-button'),
-  new BasicKey('q', 'й', 'button', 'KeyQ'),
-  new BasicKey('w', 'ц', 'button'),
-  new BasicKey('e', 'у', 'button'),
-  new BasicKey('r', 'к', 'button'),
-  new BasicKey('t', 'е', 'button'),
-  new BasicKey('y', 'н', 'button'),
-  new BasicKey('u', 'г', 'button'),
-  new BasicKey('i', 'ш', 'button'),
-  new BasicKey('o', 'щ', 'button'),
-  new BasicKey('p', 'з', 'button'),
-  new BasicKey('[', 'х', 'button'),
-  new BasicKey(']', 'ъ', 'button'),
-  new BasicKey('\\', '\\', 'button'),
-  new DelKey('Del', 'Del', 'dell-button'),
-  new CapsKey('Caps', 'Caps', 'caps-button'),
-  new BasicKey('a', 'ф', 'button'),
-  new BasicKey('s', 'ы', 'button'),
-  new BasicKey('d', 'в', 'button'),
-  new BasicKey('f', 'а', 'button'),
-  new BasicKey('g', 'п', 'button'),
-  new BasicKey('h', 'р', 'button'),
-  new BasicKey('j', 'о', 'button'),
-  new BasicKey('k', 'л', 'button'),
-  new BasicKey('l', 'д', 'button'),
-  new BasicKey(';', 'ж', 'button'),
-  new BasicKey('\'', 'э', 'button'),
-  new EnterKey('Enter', 'Enter', 'function-button'),
-  new ControlAltKey('Shift', 'Shift', 'function-button'),
-  new BasicKey('z', 'я', 'button'),
-  new BasicKey('x', 'ч', 'button'),
-  new BasicKey('c', 'с', 'button'),
-  new BasicKey('v', 'м', 'button'),
-  new BasicKey('b', 'и', 'button'),
-  new BasicKey('n', 'т', 'button'),
-  new BasicKey('m', 'ь', 'button'),
-  new BasicKey(',', 'б', 'button'),
-  new BasicKey('.', 'ю', 'button'),
-  new BasicKey('/', '.', 'button'),
-  new BasicKey('▲', '▲', 'button'),
-  new ControlAltKey('Shift', 'Shift', 'function-button'),
-  new ControlAltKey('Ctr', 'Ctr', 'ctrl-left-button'),
-  new LangKey('', '', 'lang-button'),
-  new ControlAltKey('Alt', 'Alt', 'ctrl-alt-button'),
-  new BasicKey(' ', ' ', 'space-button'),
-  new ControlAltKey('Alt', 'Alt', 'ctrl-alt-button'),
-  new BasicKey('◄', '◄', 'button'),
-  new BasicKey('▼', '▼', 'button'),
-  new BasicKey('►', '►', 'button'),
-  new ControlAltKey('Ctr', 'Ctr', 'ctrl-right-button')];
-const keyboard = document.createElement('div');
-const textArea = document.createElement('textarea');
-const body = document.querySelector('body');
-const title = document.createElement('div');
-title.className = 'title';
-title.innerHTML = 'Для переключения языка используйте кнопку на вируальной клавиатуре или зажмите <b>левый Ctrl</b> и кратковременно нажмите <b>левый Alt</b> на физической. К сожалению кнопки SHIFT не работают(';
-textArea.className = ('text-area');
-textArea.selectionStart = 0;
-textArea.focus();
-body.className = ('body');
-body.append(textArea);
-keyboard.className = ('keyboard');
-body.append(keyboard);
-body.append(title);
+});
+keyboard.append(languageButton);
+keyElements.get('Space').insertAdjacentElement('afterend', languageButton);
+
 document.addEventListener('keydown', (event) => {
-  const arrKey =
-  document.querySelectorAll('[class$="button"], [class$="active"]');
-  for (let i = 0; i < arrKey.length; i++) {
-    if (event.code === `Key${arrKey[i].getAttribute('data')}`) {
-      arrKey[i].classList.add('active');
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code ==
-    'ControlLeft' && arrKey[i].className == 'ctrl-left-button') {
-      if (arrKeyLang.length == 0) {
-        arrKeyLang.length++;
-        arrKey[i].classList.add('active');
-      } else {
-        arrKey[i].classList.add('active');
-      }
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code ==
-    'ControlRight') {
-      arrKey[i].classList.add('active');
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code ==
-    'CapsLock') {
-      arrKey[i].classList.toggle('active');
-      capsFunction();
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code == 'Tab') {
-      event.preventDefault();
-      tabFunction(textArea);
-      arrKey[i].classList.add('active');
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code == 'AltLeft') {
-      event.preventDefault();
-      arrKey[i].classList.add('active');
-    } else if (event.code === arrKey[i].getAttribute('data')) {
-      arrKey[i].classList.add('active');
-    }
+  if (event.code) pressedCodes.add(event.code);
+  if (event.code === 'CapsLock') capsOn = event.getModifierState('CapsLock');
+  if (event.ctrlKey && event.altKey && !layoutShortcutUsed) {
+    event.preventDefault();
+    layoutShortcutUsed = true;
+    toggleLanguage();
   }
-  textArea.focus();
+  if (event.code === 'Tab' && event.target === textArea) {
+    event.preventDefault();
+    replaceSelection('    ');
+  }
+  refreshKeys();
 });
+
 document.addEventListener('keyup', (event) => {
-  const arrKey = document.querySelectorAll('[class$="button active"]');
-  for (let i = 0; i < arrKey.length; i++) {
-    if (event.code === `Key${arrKey[i].getAttribute('data')}`) {
-      arrKey[i].classList.remove('active');
-    } else if ( event.code == 'AltLeft') {
-      if (arrKeyLang.length = 1) {
-        langFunction();
-        arrKey[i].classList.remove('active');
-        arrKeyLang.length = 0;
-      } else if (arrKeyLang.length == 0) {
-        arrKeyLang.length = 1;
-        arrKey[i].classList.remove('active');
-        textArea.focus();
-      }
-    } else if (event.code === arrKey[i].getAttribute('data') && event.code !=
-    'CapsLock') {
-      arrKey[i].classList.remove('active');
-    }
-  }
-  textArea.focus();
+  pressedCodes.delete(event.code);
+  if (!event.ctrlKey || !event.altKey) layoutShortcutUsed = false;
+  refreshKeys();
 });
-if (localStorage.getItem('keyboardLang') === null) {
-  localStorage.setItem('keyboardLang', 'eng');
-}
-for (let i = 0; i < keys.length; i++) {
-  const button = document.createElement('div');
-  button.className = (`${keys[i].className}`);
-  button.innerHTML = localStorage.getItem('keyboardLang') ===
-  'eng' ?
-  (`${keys[i].usChar}`) : (`${keys[i].ruChar}`);
-  keyboard.append(button);
-  button.addEventListener('click', () =>
-    keys[i].onClick(textArea, upperChar));
-  if (keys[i].usChar === 'Tab') {
-    button.setAttribute('data', keys[i].usChar);
-  } else if (keys[i].usChar === 'Back') {
-    button.setAttribute('data', 'Backspace');
-  } else if (keys[i].usChar === 'Caps') {
-    button.setAttribute('data', 'CapsLock');
-  } else if (keys[i].usChar === 'Enter') {
-    button.setAttribute('data', 'Enter');
-  } else if (keys[i].usChar === 'Shift') {
-    button.setAttribute('data', 'ShiftLeft');
-  } else if (keys[i].className === 'ctrl-right-button') {
-    button.setAttribute('data', 'ControlRight');
-  } else if (keys[i].className === 'ctrl-left-button') {
-    button.setAttribute('data', 'ControlLeft');
-  } else if (keys[i].usChar === 'Alt') {
-    button.setAttribute('data', 'AltLeft');
-  } else if (keys[i].usChar === '`') {
-    button.setAttribute('data', 'Backquote');
-  } else if (keys[i].usChar === '▲') {
-    button.setAttribute('data', 'ArrowUp');
-  } else if (keys[i].usChar === '◄') {
-    button.setAttribute('data', 'ArrowLeft');
-  } else if (keys[i].usChar === '►') {
-    button.setAttribute('data', 'ArrowRight');
-  } else if (keys[i].usChar === '▼') {
-    button.setAttribute('data', 'ArrowDown');
-  } else if (keys[i].usChar === ' ') {
-    button.setAttribute('data', 'Space');
-  } else if (keys[i].usChar === '1') {
-    button.setAttribute('data', 'Digit1');
-  } else if (keys[i].usChar === '2') {
-    button.setAttribute('data', 'Digit2');
-  } else if (keys[i].usChar === '3') {
-    button.setAttribute('data', 'Digit3');
-  } else if (keys[i].usChar === '4') {
-    button.setAttribute('data', 'Digit4');
-  } else if (keys[i].usChar === '5') {
-    button.setAttribute('data', 'Digit5');
-  } else if (keys[i].usChar === '6') {
-    button.setAttribute('data', 'Digit6');
-  } else if (keys[i].usChar === '7') {
-    button.setAttribute('data', 'Digit7');
-  } else if (keys[i].usChar === '8') {
-    button.setAttribute('data', 'Digit8');
-  } else if (keys[i].usChar === '9') {
-    button.setAttribute('data', 'Digit9');
-  } else if (keys[i].usChar === '0') {
-    button.setAttribute('data', 'Digit0');
-  } else if (keys[i].usChar === '-') {
-    button.setAttribute('data', 'Minus');
-  } else if (keys[i].usChar === '=') {
-    button.setAttribute('data', 'Equal');
-  } else if (keys[i].usChar === 'Del') {
-    button.setAttribute('data', 'Delete');
-  } else if (keys[i].usChar === '[') {
-    button.setAttribute('data', 'BracketLeft');
-  } else if (keys[i].usChar === ']') {
-    button.setAttribute('data', 'BracketRight');
-  } else if (keys[i].usChar === '\\') {
-    button.setAttribute('data', 'Backslash');
-  } else if (keys[i].usChar === ';') {
-    button.setAttribute('data', 'Semicolon');
-  } else if (keys[i].usChar === '\'') {
-    button.setAttribute('data', 'Quote');
-  } else if (keys[i].usChar === ',') {
-    button.setAttribute('data', 'Comma');
-  } else if (keys[i].usChar === '.') {
-    button.setAttribute('data', 'Period');
-  } else if (keys[i].usChar === '/') {
-    button.setAttribute('data', 'Slash');
-  } else {
-    button.setAttribute('data', keys[i].usChar.toUpperCase());
-  }
-}
+
+window.addEventListener('blur', () => {
+  pressedCodes.clear();
+  layoutShortcutUsed = false;
+  refreshKeys();
+});
+
+setLanguage(language);
